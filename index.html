@@ -43,7 +43,7 @@
   <section class="export">
     <h2><i data-icon="download"></i>Export</h2>
     <div class="pair">
-      <label>Output size<select id="resolution"><option value="0">Original</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option><option value="-1">Custom</option></select></label>
+      <label>Output size<select id="resolution"><option value="0">Original</option><option value="1024">1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option><option value="8192">8192 px</option><option value="-1">Custom</option></select></label>
       <label>Format<select id="format"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
     </div>
     <label id="customRow" hidden>Long edge (px)<input id="custom" type="number" min="1" max="8192" value="3000"></label>
@@ -74,7 +74,7 @@
  <h1>How it works</h1>
  <p>Choose a base image, then select a folder of tile photos. You can also drop multiple photos onto the loaded image. Each photo is cropped to a centered square.</p>
  <p>Tile size is measured in base image pixels. Smaller tiles show more detail. The app matches average colors and clips partial tiles at the edges.</p>
- <p>Auto recommends a limit high enough for 90% of tiles to get their closest match. Set a lower limit for more variety. Increase blend to reveal more of the base image.</p>
+ <p>Auto estimates a limit that covers 90% of first-choice matches. Actual placement varies with available colors. Set a lower limit for more variety. Increase blend to reveal more of the base image.</p>
  <p>Choose the length of the longest edge and download your mosaic. Everything runs offline. Reloading clears the workspace.</p>
 </dialog>
 <script src="images.js"></script><script src="match.js"></script><script src="app.js"></script>

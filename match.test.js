@@ -59,7 +59,9 @@ test('recommendations reflect uneven demand', () => {
   }
   const res = plan(tiles, pixels);
   assert.equal(res.minimum, 5);
-  assert.equal(res.recommended, 9);
+  assert.equal(res.recommended, 10);
+  tiles[1].rgb = [240, 5, 5];
+  assert.equal(plan(tiles, pixels).recommended, 9);
   assert.ok(res.result instanceof Uint32Array);
   assert.equal(res.result.length, 10);
 });

@@ -25,19 +25,19 @@ function palette(tiles) {
   return {root: split([...groups.values()], 0), groups}
 }
 
-function nearest(root, target, limit = Infinity) {
+function nearest(root, target, limit = Infinity, exclude) {
   let best, distance = Infinity
   function visit(node) {
     if (!node || node.full) return
     const {point, axis, left, right} = node
     const delta = target[axis] - point[axis]
-    if (node.uses < limit * node.ids.length) {
+    if (node !== exclude && node.uses < limit * node.ids.length) {
       const d = (target[0]-point[0])**2 + (target[1]-point[1])**2 + (target[2]-point[2])**2
       if (d < distance) {
         best = node
         distance = d
       }
-    } else if ((!left || left.full) && (!right || right.full)) {
+    } else if (!exclude && (!left || left.full) && (!right || right.full)) {
       node.full = true
       return
     }
@@ -64,6 +64,14 @@ function plan(tiles, pixels, cap) {
     for (const n of groups.values()) covered += Math.min(n.uses, mid * n.ids.length)
     if (covered >= count * 0.9) high = mid
     else low = mid + 1
+  }
+  // Protect dominant colors that have no visually similar substitute.
+  // Otherwise a small palette can scatter unrelated colors across flat areas.
+  for (const group of groups.values()) {
+    const need = Math.ceil(group.uses / group.ids.length)
+    if (need <= low) continue
+    const next = nearest(root, group.point, Infinity, group)
+    if (!next || Math.hypot(...next.point.map((v,i) => v - group.point[i])) > 70) low = need
   }
   const recommended = low
   const limit = cap ?? recommended

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture Mesh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="#bc9bff">
+    <rect width="15" height="15" y="1" rx="3"/><rect width="12" height="14" x="18" y="17" rx="3"/>
+    <rect width="12" height="12" x="2" y="19" rx="3" fill="#8f69ed"/>
+    <rect width="7" height="7" x="18" y="6" rx="1.7" fill="#e1ceff"/><rect width="5" height="5" x="27" rx="1.4" fill="#ab80ff"/>
+  </svg>
+  <strong>Picture Mesh</strong>
+  <span class="private"><i data-icon="lock"></i>Photos stay on your device</span>
+  <button id="help"><i data-icon="help"></i>How it works</button>
+</header>
+<main>
+<aside>
+  <input hidden id="baseFile" type="file" accept="image/*">
+  <input hidden id="folder" type="file" webkitdirectory multiple>
+  <input hidden id="photos" type="file" accept="image/*" multiple>
+  <section>
+    <h2><i data-icon="layers"></i>Source images</h2>
+    <label for="base">Base image</label>
+    <button id="base" class="source"><i data-icon="image"></i><span>Choose image</span><i data-icon="plus"></i></button>
+    <label for="tiles">Tile photos</label>
+    <button id="tiles" class="source"><i data-icon="folder"></i><span>Choose folder</span><i data-icon="plus"></i></button>
+    <small id="status" role="status"></small>
+  </section>
+  <section>
+    <h2><i data-icon="settings"></i>Mosaic settings</h2>
+    <label for="size">Tile size <output id="sizeValue"></output></label>
+    <input id="size" type="range" min="1" max="100" value="35">
+    <label for="cap">Max uses per photo <button id="auto" class="tag">Auto</button></label>
+    <div class="stepper"><button id="less" aria-label="Decrease uses">−</button><input id="cap" type="number" min="1" placeholder="Auto" aria-label="Max uses per photo"><button id="more" aria-label="Increase uses">+</button></div>
+    <small id="advice">Add photos for a recommendation</small>
+    <label for="blend">Base image blend <output id="blendValue">0%</output></label>
+    <input id="blend" type="range" value="0">
+  </section>
+  <section class="export">
+    <h2><i data-icon="download"></i>Export</h2>
+    <div class="pair">
+      <label>Output size<select id="resolution"><option value="0">Original</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option><option value="-1">Custom</option></select></label>
+      <label>Format<select id="format"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label>
+    </div>
+    <label id="customRow" hidden>Long edge (px)<input id="custom" type="number" min="1" max="8192" value="3000"></label>
+    <button class="primary" disabled id="download"><i data-icon="download"></i>Download mosaic</button>
+  </section>
+</aside>
+<article>
+  <div id="stage">
+    <div id="empty">
+      <img src="art.svg" alt="">
+      <h1>Create a photo mosaic</h1>
+      <p>Drop a base image here or choose one to start.</p>
+      <button class="primary" id="start"><i data-icon="upload"></i>Choose base image</button>
+      <small>JPG, PNG, WebP</small>
+    </div>
+    <div id="view" hidden><canvas id="preview"></canvas></div>
+    <div id="notice" role="status" hidden></div>
+  </div>
+  <footer>
+    <span id="stats"><i data-icon="grid"></i><span>No image loaded</span></span>
+    <div id="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div>
+    <button id="compare" disabled><i data-icon="compare"></i>Original</button>
+  </footer>
+</article>
+</main>
+<dialog>
+ <form method="dialog"><button aria-label="Close">×</button></form>
+ <h1>How it works</h1>
+ <p>Choose a base image, then select a folder of tile photos. You can also drop multiple photos onto the loaded image. Each photo is cropped to a centered square.</p>
+ <p>Tile size is measured in base image pixels. Smaller tiles show more detail. The app matches average colors and clips partial tiles at the edges.</p>
+ <p>Auto recommends a limit high enough for 90% of tiles to get their closest match. Set a lower limit for more variety. Increase blend to reveal more of the base image.</p>
+ <p>Choose the length of the longest edge and download your mosaic. Everything runs offline. Reloading clears the workspace.</p>
+</dialog>
+<script src="images.js"></script><script src="match.js"></script><script src="app.js"></script>
+</body>
+</html>
